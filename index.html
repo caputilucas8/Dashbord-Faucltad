@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Carrera · Ingeniería Industrial</title>
+  <link rel="icon" type="image/png" href="images/Logo UTN.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">II</div>
+        <div class="brand-text">
+          <h1>Mi Carrera</h1>
+          <span class="subtitle">Ingeniería Industrial</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="btn btn-ghost" id="nav-dashboard">Dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <!-- Dashboard view -->
+    <section id="view-dashboard" class="view"></section>
+
+    <!-- Ciclo lectivo view -->
+    <section id="view-ciclo" class="view hidden"></section>
+  </main>
+
+  <!-- Side panel (overlay) for adding materias to a ciclo -->
+  <div id="side-panel-backdrop" class="backdrop hidden"></div>
+  <aside id="side-panel" class="side-panel hidden" aria-hidden="true">
+    <div class="panel-header">
+      <div>
+        <h3>Agregar materia</h3>
+        <p class="panel-subtitle" id="panel-subtitle">Seleccioná una materia disponible</p>
+      </div>
+      <button class="icon-btn" id="panel-close" aria-label="Cerrar panel">×</button>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="dot dot-aprobada"></span>Aprobada</span>
+      <span class="legend-item"><span class="dot dot-regular"></span>Regularizada</span>
+      <span class="legend-item"><span class="dot dot-puede"></span>Puede cursar</span>
+      <span class="legend-item"><span class="dot dot-no-puede"></span>No puede cursar</span>
+    </div>
+    <div class="panel-content" id="panel-content"></div>
+  </aside>
+
+  <!-- Modal: Add ciclo lectivo -->
+  <div id="modal-add-ciclo" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Nuevo Ciclo Lectivo</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="input-ciclo-year">Año del ciclo lectivo</label>
+        <div class="ciclo-input-wrap">
+          <span class="ciclo-prefix">CL</span>
+          <input type="number" id="input-ciclo-year" min="0" max="99" placeholder="ej: 25">
+        </div>
+        <p class="form-hint">Ingresá los últimos 2 dígitos (ej: 25 para el ciclo lectivo 2025).</p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="input-ciclo-current">
+          <span>Marcar como ciclo actual</span>
+        </label>
+        <div id="modal-error" class="error-text hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="btn-create-ciclo">Crear ciclo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm dialog (delete, etc) -->
+  <div id="modal-confirm-dialog" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="confirm-title">¿Confirmar?</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">¿Estás seguro?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/curriculum.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
